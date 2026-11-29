@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0.dmg"><b>Download for Mac</b></a> ·
   <a href="https://apps.apple.com/app/rauthenticator/id6821630086"><b>iPhone &amp; iPad (App Store)</b></a> ·
-  <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.0/rauthenticator_1.0.0_amd64.deb"><b>Linux .deb</b></a> ·
-  <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0-x86_64.AppImage"><b>AppImage</b></a> ·
+  <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb"><b>Linux .deb</b></a> ·
+  <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage"><b>AppImage</b></a> ·
   <a href="https://radut.github.io/rauthenticator/">Website</a> ·
   <a href="#keyboard">Keyboard</a> ·
   <a href="#install">Install</a> ·
