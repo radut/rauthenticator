@@ -23,22 +23,6 @@
   <img src="https://radut.github.io/rauthenticator/screenshots/ios-search.gif" width="300" alt="Typing acm narrows the list to Acme Cloud; a tap copies its code">
 </p>
 
-## Three apps, one authenticator
-
-The same codes, QR formats and app lock everywhere, from one Swift codebase (`AuthenticatorCore` holds the logic all
-three share). Each device keeps its own list; moving accounts between them is one scan (**Export All** on one, the
-scanner on the other).
-
-| | **rAuthenticator for Mac** | **rAuthenticator for iPhone & iPad** | **rAuthenticator for Linux** |
-|---|---|---|---|
-| Copy a code | type a few letters, <kbd>Return</kbd> | tap the account | type a few letters, <kbd>Return</kbd> |
-| Get accounts in | viewfinder, whole screen, screen region, camera, image, paste, drop, setup key | camera, photo, setup key | whole screen, screen region, image, paste, drop, setup key |
-| Google Authenticator transfers | yes, multi-code included | yes, multi-code included | yes, multi-code included |
-| Lock | Touch ID or password: launch, sleep, idle, <kbd>⌘</kbd><kbd>L</kbd> | Face ID / Touch ID / passcode; the app switcher shows no codes | login password or fingerprint (polkit), or an app passphrase (AppImage): launch, session lock, sleep, idle (GNOME), <kbd>Ctrl</kbd><kbd>L</kbd> |
-| Export | one account as QR, everything as transfer codes | one account as QR, everything as transfer codes | one account as QR, everything as transfer codes |
-| Get it | [DMG download](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0.dmg), macOS 14+ | [App Store](https://apps.apple.com/app/rauthenticator/id6821630086), iOS / iPadOS 17+ | [.deb](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rauthenticator_1.0.0_amd64.deb) (Ubuntu 24.04 or newer) or [AppImage](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0-x86_64.AppImage), x86_64 |
-
-<a id="keyboard"></a>
 ## Keyboard
 
 On the Mac there is no search box to click: switch to the app and type. The list narrows to the accounts whose
@@ -74,42 +58,9 @@ the viewfinder and the camera are not there yet.
 </p>
 
 The list, one account as a QR code, everything as Google Authenticator transfer codes, a typed setup key, editing,
-and the settings; then the iPad. All pictures use made-up accounts, with the codes, QR codes and setup keys blurred.
-
-## Install
-
-| Platform | How | Requires |
-|---|---|---|
-| **Mac** | [Download the DMG](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0.dmg), open it, drag **rAuthenticator** onto **Applications**. Signed with Developer ID and notarized by Apple, so it opens like any other downloaded app. | macOS 14 or newer, Apple silicon or Intel |
-| **iPhone & iPad** | [Download on the App Store](https://apps.apple.com/app/rauthenticator/id6821630086), free. | iOS / iPadOS 17 or newer |
-| **Linux** | [.deb](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rauthenticator_1.0.0_amd64.deb): `sudo apt install ./rauthenticator_1.0.0_amd64.deb` (pulls in GTK 4, libadwaita, libsecret, zbar, qrencode; the app lock uses polkit). [AppImage](https://github.com/radut/rauthenticator/releases/download/v1.0.0/rAuthenticator-1.0.0-x86_64.AppImage): `chmod +x`, then run it (everything bundled; the app lock uses a passphrase). | Ubuntu 24.04 or newer (glibc 2.39+), x86_64 |
-
-### From your phone to your Mac in two minutes
-
-Your phone keeps its accounts: Google Authenticator's export only shows them.
-
-1. In Google Authenticator on the phone: **☰ → Transfer accounts → Export accounts**, and pick all accounts or a few.
-2. In rAuthenticator: **+ → Scan with Camera…** and hold the phone up (on the iPhone: **+ → Scan QR Code**), or on
-   the Mac mirror the phone and use the viewfinder.
-3. Keep scanning until the banner says all codes are in. From then on, switch to the app and just start typing.
-
-## Security at a glance
-
-Boring, on purpose: no server, no account, no sync service, no third-party code.
-
-- **In your Keychain.** Secrets live in the login Keychain, never in plain files. The previous list is kept too, so
-  one bad edit can be undone.
-- **A careful clipboard.** Copied codes stay on this device (no Universal Clipboard), are flagged so clipboard
-  managers skip them, and vanish after 60 seconds.
-- **Export asks first.** A setup key is as sensitive as a password, so showing one or exporting everything needs Touch
-  ID, Face ID or the device password.
-- **Hide and lock.** Blur the codes for screen sharing; lock with Touch ID / Face ID on launch, sleep, idle or
-  <kbd>⌘</kbd><kbd>L</kbd>.
-- **Never online.** The apps make no network connections at all: no analytics, no update checks, no cloud backup.
-- **Native and small.** SwiftUI, about 2.5 MB to download, tested against the RFC 4226/6238 vectors and Google's
-  transfer format.
-
-The details are in [Security notes](#security-notes).
+and the settings; then the iPad. All pictures come from throwaway simulators with made-up accounts, and the codes,
+QR codes and setup keys are blurred anyway:
+`make screenshots` on the Mac, then `make screenshots-finish` (see [Screenshots](#screenshots)).
 
 ## Features
 
@@ -184,27 +135,6 @@ reopened after the first grant).
   afterwards if other people's windows were on screen.
 - Google's transfer format can't carry 7-digit codes or periods other than 30 s; such accounts are
   left out of "Export All" (the sheet says which) and can be shown individually instead.
-
-## FAQ
-
-**Does my phone lose its accounts?** No. Google Authenticator's export only shows QR codes; the accounts stay on the
-phone. You end up with the same codes on both.
-
-**Is the Mac download safe to open?** Yes: the DMG and the app are signed with a Developer ID and notarized by Apple,
-so macOS opens them without warnings. Download it only from the GitHub release.
-
-**Why does it ask for Screen Recording or Camera?** Only the scanners need them: the viewfinder, screen and region scans
-read your screen, the camera scan reads the camera. Nothing else uses them, and nothing leaves the Mac.
-
-**Can I move accounts between the Mac and the iPhone?** Yes, the same way as from Google Authenticator: **Export All**
-on one shows transfer QR codes, the scanner on the other reads them.
-
-**Which codes work?** Time-based (TOTP) and counter-based (HOTP), SHA-1, SHA-256 and SHA-512, 6 to 8 digits, any
-period. Google's transfer format can't carry 7-digit codes or periods other than 30 s; those export one by one instead.
-
-**How do I wipe it?** Delete the app's two items in Keychain Access (search for "authenticator"), then the app.
-
-Not affiliated with Google. Google Authenticator is a trademark of Google LLC.
 
 ## Downloads
 
