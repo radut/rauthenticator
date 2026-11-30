@@ -9,10 +9,13 @@
 <link rel="icon" type="image/png" href="assets/icon.png">
 <style>
 :root { --bg: #09090b; --line: #24242a; --text: #f4f4f5; --muted: #a1a1aa; --faint: #71717a; --accent: #3b82f6;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color-scheme: dark; }
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --accent-text: #93c5fd; color-scheme: light dark; }
+@media (prefers-color-scheme: light) {
+  :root { --bg: #ffffff; --line: #e4e4e7; --text: #09090b; --muted: #52525b; --faint: #71717a; --accent: #2563eb; --accent-text: #1d4ed8; }
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-a { color: #93c5fd; }
+a { color: var(--accent-text); }
 .wrap { width: min(760px, 100% - 32px); margin-inline: auto; }
 nav.top { border-bottom: 1px solid var(--line); }
 nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
@@ -30,7 +33,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28">rAuthenticator</a><a class="link" href="support">Support</a><a class="link" href="privacy">Privacy</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="./"><img src="assets/icon.png" alt="" width="28" height="28">rAuthenticator</a><a class="link" href="support">Support</a><a class="link" href="privacy">Privacy</a><a class="link" href="terms">Terms</a></div></nav>
 <main class="wrap">
 <h1>Support</h1>
 <p>Help for rAuthenticator on iPhone, iPad and Mac.</p>
@@ -67,8 +70,8 @@ and nothing leaves the device.</li>
 </main>
 <footer>
   <div class="wrap">
-    <span>rAuthenticator · <a href="privacy">Privacy</a> · <a href="support">Support</a></span>
-    <span>Not affiliated with Google. Google Authenticator is a trademark of Google LLC.</span>
+    <span>rAuthenticator · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="support">Support</a> · <a href="https://github.com/radut/rauthenticator#source-and-license">Source</a> · <a href="https://github.com/radut/rauthenticator/releases">Releases</a></span>
+    <span>Not affiliated with Google. Google Authenticator is a trademark of Google LLC. No analytics, no cookies.</span>
   </div>
 </footer>
 </body>

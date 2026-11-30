@@ -4,12 +4,13 @@
 <link rel="canonical" href="https://radut.github.io/rauthenticator/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rAuthenticator — two-factor codes on your Mac, iPhone and iPad</title>
+<title>rAuthenticator · Your two-factor codes, one tap or keystroke away</title>
 <meta name="description" content="rAuthenticator is a native authenticator for Mac, iPhone and iPad. Bring your Google Authenticator accounts over without removing them from your phone, then type or tap to copy a code.">
 <meta property="og:title" content="rAuthenticator">
 <meta property="og:description" content="Your two-factor codes, one tap or keystroke away. A native authenticator for Mac, iPhone and iPad that imports Google Authenticator accounts.">
 <meta property="og:image" content="assets/ios-list.webp">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <style>
@@ -22,13 +23,53 @@
   --text: #f4f4f5;
   --muted: #a1a1aa;
   --faint: #71717a;
+  --text-2: #d4d4d8;
   --accent: #3b82f6;
+  --accent-text: var(--accent-text);
   --accent-soft: rgba(59, 130, 246, .14);
+  --accent-glow: rgba(59, 130, 246, .20);
   --green: #22c55e;
+  --nav-bg: rgba(9, 9, 11, .78);
+  --btn-hover-line: #4a4a55;
+  --on-primary: #0b0b0d;
+  --primary-hover: #fff;
+  --tab-on: #1f1f25;
+  --card-top: #15151b;
+  --code-bg: #1c1c22;
+  --kbd-top: #26262d;
+  --kbd-bottom: #1b1b20;
+  --kbd-line: #3a3a44;
   --radius: 14px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-raised: #f4f4f5;
+    --bg-card: #fafafa;
+    --line: #e4e4e7;
+    --line-strong: #d4d4d8;
+    --text: #09090b;
+    --text-2: #3f3f46;
+    --muted: #52525b;
+    --faint: #71717a;
+    --accent: #2563eb;
+    --accent-text: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, .10);
+    --accent-glow: rgba(37, 99, 235, .12);
+    --nav-bg: rgba(255, 255, 255, .80);
+    --btn-hover-line: #a1a1aa;
+    --on-primary: #ffffff;
+    --primary-hover: #27272a;
+    --tab-on: #e4e4e7;
+    --card-top: #ffffff;
+    --code-bg: #f4f4f5;
+    --kbd-top: #ffffff;
+    --kbd-bottom: #f4f4f5;
+    --kbd-line: #d4d4d8;
+  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -43,7 +84,7 @@ a { color: inherit; }
 /* nav */
 nav.top {
   position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line);
-  background: rgba(9, 9, 11, .78); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: var(--nav-bg); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
 }
 nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; letter-spacing: -.01em; }
@@ -58,26 +99,26 @@ nav.top .links a:hover { color: var(--text); }
   font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line-strong);
   transition: transform .15s ease, background .15s ease, border-color .15s ease;
 }
-.btn:hover { transform: translateY(-1px); border-color: #4a4a55; }
-.btn.primary { background: var(--text); color: #0b0b0d; border-color: var(--text); }
-.btn.primary:hover { background: #fff; }
+.btn:hover { transform: translateY(-1px); border-color: var(--btn-hover-line); }
+.btn.primary { background: var(--text); color: var(--on-primary); border-color: var(--text); }
+.btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn.small { padding: 7px 14px; font-size: 14px; }
 .btn[disabled] { font: inherit; font-weight: 600; font-size: 15px; cursor: default; opacity: .55; transform: none; }
 button.btn { background: transparent; color: var(--text); }
-button.btn.primary { background: var(--text); color: #0b0b0d; }
+button.btn.primary { background: var(--text); color: var(--on-primary); }
 .btn svg { width: 17px; height: 17px; }
 
 /* hero */
 .hero { text-align: center; padding: 88px 0 40px; position: relative; }
 .hero::before {
   content: ""; position: absolute; inset: -60px 0 auto; height: 520px; z-index: -1; pointer-events: none;
-  background: radial-gradient(600px 300px at 50% 30%, rgba(59, 130, 246, .20), transparent 70%);
+  background: radial-gradient(600px 300px at 50% 30%, var(--accent-glow), transparent 70%);
 }
 .pill {
   display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border: 1px solid var(--line-strong);
   border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; background: var(--bg-raised);
 }
-.pill b { background: var(--accent-soft); color: #93c5fd; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
+.pill b { background: var(--accent-soft); color: var(--accent-text); border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 13px; }
 h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -.035em; margin: 26px auto 20px; max-width: 900px; font-weight: 700; }
 .lede { color: var(--muted); font-size: clamp(17px, 2.1vw, 20px); max-width: 680px; margin: 0 auto 34px; }
 .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -94,7 +135,7 @@ h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -.035
   appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14.5px;
   padding: 8px 16px; border-radius: 8px; cursor: pointer; white-space: nowrap;
 }
-.tabs button[aria-selected="true"] { background: #1f1f25; color: var(--text); }
+.tabs button[aria-selected="true"] { background: var(--tab-on); color: var(--text); }
 .stage {
   display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center;
   border: 1px solid var(--line); border-radius: 20px; background: var(--bg); padding: 26px 40px; text-align: left;
@@ -109,7 +150,7 @@ h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -.035
 
 /* sections */
 section { padding: 96px 0 0; }
-.eyebrow { color: #93c5fd; font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+.eyebrow { color: var(--accent-text); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
 h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -.03em; line-height: 1.1; margin: 10px 0 14px; }
 .sub { color: var(--muted); max-width: 640px; font-size: 18px; margin: 0; }
 .center { text-align: center; }
@@ -118,8 +159,8 @@ h2 { font-size: clamp(30px, 4.4vw, 46px); letter-spacing: -.03em; line-height: 1
 /* keyboard */
 kbd {
   display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px;
-  font: 600 14px var(--font); color: var(--text); background: linear-gradient(#26262d, #1b1b20);
-  border: 1px solid #3a3a44; border-bottom-width: 3px; border-radius: 7px;
+  font: 600 14px var(--font); color: var(--text); background: linear-gradient(var(--kbd-top), var(--kbd-bottom));
+  border: 1px solid var(--kbd-line); border-bottom-width: 3px; border-radius: 7px;
 }
 .keys { display: inline-flex; gap: 5px; }
 .kb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; }
@@ -127,7 +168,7 @@ kbd {
 .kb-card h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 14px 0 6px; }
 .kb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
 .kb-row:first-of-type { border-top: 0; }
-.kb-row span { color: #d4d4d8; }
+.kb-row span { color: var(--text-2); }
 .kb-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
 .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg-card); }
 .step .keys { margin-bottom: 14px; }
@@ -139,12 +180,13 @@ kbd {
 .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); padding: 24px; }
 .card .icon {
   width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 16px;
-  background: var(--accent-soft); color: #93c5fd;
+  background: var(--accent-soft); color: var(--accent-text);
 }
 .card .icon svg { width: 21px; height: 21px; }
 .card h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .card .keys { margin-top: 14px; }
+.card .fine { margin-top: 12px; color: var(--faint); font-size: 14px; }
 
 /* phone */
 .phones { display: flex; gap: 22px; justify-content: safe center; margin-top: 46px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
@@ -158,7 +200,7 @@ kbd {
 }
 .howto li::before {
   counter-increment: step; content: counter(step); position: absolute; left: 20px; top: 17px; width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--accent-soft); color: #93c5fd; font-weight: 700; font-size: 14px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: 14px;
 }
 .howto li b { color: var(--text); }
 .howto li { color: var(--muted); }
@@ -172,23 +214,23 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--faint); font-weight: 400; font-size: 22px; line-height: 1; }
 details[open] summary::after { content: "−"; }
 details p { color: var(--muted); margin: 12px 0 0; }
-code { font-family: var(--mono); font-size: .9em; background: #1c1c22; border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
 
 /* final */
 .final { text-align: center; padding: 110px 0 100px; }
-.final img { width: 96px; height: 96px; margin: 0 auto 22px; border-radius: 22px; box-shadow: 0 20px 60px rgba(59, 130, 246, .25); }
+.final img { width: 96px; height: 96px; margin: 0 auto 22px; border-radius: 22px; box-shadow: 0 20px 60px var(--accent-glow); }
 footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; padding: 28px 0 40px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
 
 /* two apps */
 .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
-.app-card { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #15151b, var(--bg-card)); padding: 28px; display: flex; flex-direction: column; }
-.app-card .icon { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: #93c5fd; margin-bottom: 16px; }
+.app-card { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, var(--card-top), var(--bg-card)); padding: 28px; display: flex; flex-direction: column; }
+.app-card .icon { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 16px; }
 .app-card .icon svg { width: 23px; height: 23px; }
 .app-card h3 { font-size: 22px; letter-spacing: -.02em; margin: 0 0 6px; }
 .app-card .muted { color: var(--muted); margin: 0 0 14px; }
-.app-card ul { margin: 0 0 22px; padding-left: 20px; color: #d4d4d8; display: grid; gap: 8px; }
+.app-card ul { margin: 0 0 22px; padding-left: 20px; color: var(--text-2); display: grid; gap: 8px; }
 .app-card .app-cta { margin-top: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .app-card .app-cta .fine { margin: 0; }
 .ipad { margin: 40px auto 0; max-width: 560px; }
@@ -221,14 +263,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon.png" alt="">rAuthenticator</a>
     <div class="links">
-      <a href="#apps">Mac &amp; iPhone</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
       <a href="#keyboard">Keyboard</a>
-      <a href="#import">Import</a>
-      <a href="#iphone">iPhone &amp; iPad</a>
-      <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn primary small" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg">
+    <a class="btn primary small" href="#download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download
     </a>
   </div>
@@ -236,18 +276,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
 
 <header class="hero">
   <div class="wrap">
-    <a class="pill" href="#apps"><b>New</b>Now on Linux too: .deb and AppImage →</a>
     <h1>Your two-factor codes,<br>one tap or keystroke away.</h1>
     <p class="lede">rAuthenticator puts your Google Authenticator accounts on your Mac, Linux PC, iPhone and iPad without taking them off the old phone. On a computer, type a few letters and press Return. On the iPhone, tap. The code is copied.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.4Z"/></svg>
-        Download for Mac
-      </a>
-      <a class="btn" href="#linux-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9l3 2-3 2M12 13h4M8 21h8"/></svg>Download for Linux</a>
-      <a class="btn" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store: iPhone &amp; iPad</a>
+      <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.4Z"/></svg>Download for Mac</a>
+      <a class="btn" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad (App Store)</a>
+      <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Linux .deb</a>
+      <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
     </div>
-    <p class="fine">macOS 14 or newer · Ubuntu 24.04 or newer (x86_64) · iOS and iPadOS 17 or newer · No account, no cloud, no tracking</p>
+    <p class="fine">macOS 14, iOS and iPadOS 17, Ubuntu 24.04 (or any distro with GTK 4.14 and libadwaita 1.5) or newer</p>
 
     <div class="showcase">
       <div class="tabs" role="tablist" aria-label="What it does">
@@ -295,7 +332,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   </div>
 </header>
 
-<section id="apps">
+<section id="features">
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Three apps, one authenticator</div>
@@ -315,23 +352,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
         </ul>
         <div class="app-cta">
           <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for Mac</a>
-          <span class="fine">macOS 14+ · free</span>
-        </div>
-      </div>
-      <div class="app-card" id="linux-app">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9l3 2-3 2M12 13h4M8 21h8"/></svg></div>
-        <h3>rAuthenticator for Linux</h3>
-        <p class="muted">The Mac app's keyboard flow, on GNOME and KDE. <kbd>Ctrl</kbd> where the Mac has <kbd>⌘</kbd>.</p>
-        <ul>
-          <li>Type-to-search in the window, <kbd>↩</kbd> copies the only match</li>
-          <li>Read QR codes from the whole screen or a region (your desktop's screenshot picker), an image, paste or drop; or type a setup key</li>
-          <li>Lock with your login password or fingerprint (polkit, .deb) or an app passphrase (AppImage)</li>
-          <li>Accounts in your desktop keyring (Secret Service); copied codes vanish after a minute</li>
-        </ul>
-        <div class="app-cta">
-          <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>.deb</a>
-          <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
-          <span class="fine">Ubuntu 24.04+ · x86_64 · free</span>
+          <span class="fine">macOS 14+</span>
         </div>
       </div>
       <div class="app-card">
@@ -345,63 +366,28 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
           <li>Swipe to edit or delete, long-press for more</li>
         </ul>
         <div class="app-cta">
-          <a class="btn primary" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Download on the App Store</a>
+          <a class="btn primary" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad (App Store)</a>
           <span class="fine">iOS &amp; iPadOS 17+</span>
+        </div>
+      </div>
+      <div class="app-card" id="linux-app">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9l3 2-3 2M12 13h4M8 21h8"/></svg></div>
+        <h3>rAuthenticator for Linux</h3>
+        <p class="muted">The Mac app's keyboard flow, on GNOME and KDE. <kbd>Ctrl</kbd> where the Mac has <kbd>⌘</kbd>.</p>
+        <ul>
+          <li>Type-to-search in the window, <kbd>↩</kbd> copies the only match</li>
+          <li>Read QR codes from the whole screen or a region (your desktop's screenshot picker), an image, paste or drop; or type a setup key</li>
+          <li>Lock with your login password or fingerprint (polkit, .deb) or an app passphrase (AppImage)</li>
+          <li>Accounts in your desktop keyring (Secret Service); copied codes vanish after a minute</li>
+        </ul>
+        <div class="app-cta">
+          <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Linux .deb</a>
+          <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
+          <span class="fine">Ubuntu 24.04+ · x86_64</span>
         </div>
       </div>
     </div>
     <p class="center fine" style="margin-top:22px">Between them: <b>Export All</b> on one device shows transfer QR codes, the scanner on the other reads them.</p>
-  </div>
-</section>
-
-<section id="keyboard">
-  <div class="wrap">
-    <div class="center">
-      <div class="eyebrow">Keyboard first</div>
-      <h2>Never touch the mouse.</h2>
-      <p class="sub">Switch to rAuthenticator, type, press Return, switch back and paste. Everything else has a shortcut too.</p>
-    </div>
-
-    <div class="kb-demo">
-      <div class="step">
-        <div class="keys"><kbd>A</kbd><kbd>C</kbd><kbd>M</kbd></div>
-        <h4>Type a few letters</h4>
-        <p>Anywhere in the window. Several words narrow further: <code>contoso ops</code>.</p>
-      </div>
-      <div class="step">
-        <div class="keys"><kbd>↩</kbd></div>
-        <h4>Return copies</h4>
-        <p>When one account is left, its current code goes to the clipboard and the search clears.</p>
-      </div>
-      <div class="step">
-        <div class="keys"><kbd>⌘</kbd><kbd>V</kbd></div>
-        <h4>Paste it</h4>
-        <p>The code is for this Mac only, hidden from clipboard managers and wiped after a minute.</p>
-      </div>
-    </div>
-
-    <div class="kb-grid">
-      <div class="kb-card">
-        <h3>The list</h3>
-        <div class="kb-row"><span>Search</span><span class="keys"><kbd>a</kbd>–<kbd>z</kbd></span></div>
-        <div class="kb-row"><span>Copy the only match</span><span class="keys"><kbd>↩</kbd></span></div>
-        <div class="kb-row"><span>Clear the search</span><span class="keys"><kbd>esc</kbd></span></div>
-        <div class="kb-row"><span>Hide / show codes</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd></span></div>
-        <div class="kb-row"><span>Lock now</span><span class="keys"><kbd>⌘</kbd><kbd>L</kbd></span></div>
-        <div class="kb-row"><span>Settings</span><span class="keys"><kbd>⌘</kbd><kbd>,</kbd></span></div>
-        <div class="kb-row"><span>Export all to Google Authenticator</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd></span></div>
-      </div>
-      <div class="kb-card">
-        <h3>Adding accounts</h3>
-        <div class="kb-row"><span>Scan with viewfinder</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>F</kbd></span></div>
-        <div class="kb-row"><span>Scan the whole screen</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd></span></div>
-        <div class="kb-row"><span>Select a screen region</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></span></div>
-        <div class="kb-row"><span>Scan with camera</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd></span></div>
-        <div class="kb-row"><span>Import QR image</span><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></div>
-        <div class="kb-row"><span>Paste QR image</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></span></div>
-        <div class="kb-row"><span>Enter setup key</span><span class="keys"><kbd>⌘</kbd><kbd>N</kbd></span></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -531,6 +517,84 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   </div>
 </section>
 
+<section id="install">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Install</div>
+      <h2>Mac, iPhone &amp; iPad, Linux.</h2>
+      <p class="sub">Free on every platform. Each download is the versioned file of the latest release; check it against that release's <code>SHA256SUMS</code>.</p>
+    </div>
+    <div class="grid3">
+      <div class="card" id="install-mac">
+        <h3>Mac</h3>
+        <p><a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg">Download the DMG</a>, open it and drag <b>rAuthenticator</b> onto <b>Applications</b>. Signed with Developer ID and notarized by Apple, so it opens like any other downloaded app.</p>
+        <p class="fine">macOS 14 or newer, Apple silicon or Intel</p>
+      </div>
+      <div class="card" id="install-iphone">
+        <h3>iPhone &amp; iPad</h3>
+        <p><a href="https://apps.apple.com/app/rauthenticator/id6821630086">Get it on the App Store</a>, free.</p>
+        <p class="fine">iOS and iPadOS 17 or newer</p>
+      </div>
+      <div class="card" id="install-linux">
+        <h3>Linux</h3>
+        <p><a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb">.deb</a>: <code>sudo apt install ./rauthenticator_1.0.1_amd64.deb</code> (the app lock uses polkit). <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage">AppImage</a>: <code>chmod +x</code>, then run it (everything bundled; the app lock uses a passphrase).</p>
+        <p class="fine">Ubuntu 24.04 or newer (glibc 2.39+), x86_64</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keyboard">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Keyboard first</div>
+      <h2>Never touch the mouse.</h2>
+      <p class="sub">Switch to rAuthenticator, type, press Return, switch back and paste. Everything else has a shortcut too.</p>
+    </div>
+
+    <div class="kb-demo">
+      <div class="step">
+        <div class="keys"><kbd>A</kbd><kbd>C</kbd><kbd>M</kbd></div>
+        <h4>Type a few letters</h4>
+        <p>Anywhere in the window. Several words narrow further: <code>contoso ops</code>.</p>
+      </div>
+      <div class="step">
+        <div class="keys"><kbd>↩</kbd></div>
+        <h4>Return copies</h4>
+        <p>When one account is left, its current code goes to the clipboard and the search clears.</p>
+      </div>
+      <div class="step">
+        <div class="keys"><kbd>⌘</kbd><kbd>V</kbd></div>
+        <h4>Paste it</h4>
+        <p>The code is for this Mac only, hidden from clipboard managers and wiped after a minute.</p>
+      </div>
+    </div>
+
+    <div class="kb-grid">
+      <div class="kb-card">
+        <h3>The list</h3>
+        <div class="kb-row"><span>Search</span><span class="keys"><kbd>a</kbd>–<kbd>z</kbd></span></div>
+        <div class="kb-row"><span>Copy the only match</span><span class="keys"><kbd>↩</kbd></span></div>
+        <div class="kb-row"><span>Clear the search</span><span class="keys"><kbd>esc</kbd></span></div>
+        <div class="kb-row"><span>Hide / show codes</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd></span></div>
+        <div class="kb-row"><span>Lock now</span><span class="keys"><kbd>⌘</kbd><kbd>L</kbd></span></div>
+        <div class="kb-row"><span>Settings</span><span class="keys"><kbd>⌘</kbd><kbd>,</kbd></span></div>
+        <div class="kb-row"><span>Export all to Google Authenticator</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd></span></div>
+      </div>
+      <div class="kb-card">
+        <h3>Adding accounts</h3>
+        <div class="kb-row"><span>Scan with viewfinder</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>F</kbd></span></div>
+        <div class="kb-row"><span>Scan the whole screen</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd></span></div>
+        <div class="kb-row"><span>Select a screen region</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></span></div>
+        <div class="kb-row"><span>Scan with camera</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd></span></div>
+        <div class="kb-row"><span>Import QR image</span><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></div>
+        <div class="kb-row"><span>Paste QR image</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></span></div>
+        <div class="kb-row"><span>Enter setup key</span><span class="keys"><kbd>⌘</kbd><kbd>N</kbd></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="center">
@@ -547,24 +611,24 @@ footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wr
   </div>
 </section>
 
-<section class="final">
+<section class="final" id="download">
   <div class="wrap">
     <img src="assets/icon.png" alt="rAuthenticator icon" width="96" height="96">
     <h2>Get rAuthenticator</h2>
-    <p class="sub" style="margin: 0 auto 30px">Free. For macOS 14, Ubuntu 24.04, iOS 17 and iPadOS 17 or newer.</p>
+    <p class="sub" style="margin: 0 auto 30px">Free. macOS 14, iOS and iPadOS 17, Ubuntu 24.04 (or any distro with GTK 4.14 and libadwaita 1.5) or newer.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+      <a class="btn primary" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.4Z"/></svg>Download for Mac</a>
+      <a class="btn" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad (App Store)</a>
       <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Linux .deb</a>
       <a class="btn" href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>AppImage</a>
-      <a class="btn" href="https://apps.apple.com/app/rauthenticator/id6821630086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone &amp; iPad on the App Store</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>rAuthenticator · <a href="privacy">Privacy</a> · <a href="support">Support</a></span>
-    <span>Not affiliated with Google. Google Authenticator is a trademark of Google LLC.</span>
+    <span>rAuthenticator · <a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="support">Support</a> · <a href="https://github.com/radut/rauthenticator#source-and-license">Source</a> · <a href="https://github.com/radut/rauthenticator/releases">Releases</a></span>
+    <span>Not affiliated with Google. Google Authenticator is a trademark of Google LLC. No analytics, no cookies.</span>
   </div>
 </footer>
 
