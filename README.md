@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://radut.github.io/rauthenticator/screenshots/icon_256x256@2x.png" width="112" alt="">
+  <img src="https://radut.github.io/rauthenticator/screenshots/icon_256x256@2x.png" width="128" alt="">
 </p>
 <h1 align="center">rAuthenticator</h1>
 <p align="center">
-  <b>Your two-factor codes, one keystroke away.</b><br>
-  A native Mac, iPhone and Linux companion to Google Authenticator. Copy your accounts from the phone to the computer
-  <b>without removing them from the phone</b>, then type a few letters, press Return and paste.
+  <b>Your two-factor codes, one tap or keystroke away.</b><br>
+  A native Mac, iPhone, iPad and Linux companion to Google Authenticator. Copy your accounts from the phone to the
+  computer <b>without removing them from the phone</b>, then type a few letters, press Return and paste.
 </p>
 <p align="center">
   <a href="https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg"><b>Download for Mac</b></a> ·
@@ -15,54 +15,35 @@
   <a href="https://radut.github.io/rauthenticator/">Website</a> ·
   <a href="#keyboard">Keyboard</a> ·
   <a href="#install">Install</a> ·
-  <a href="#faq">FAQ</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+<p align="center">
   macOS 14, iOS and iPadOS 17, Ubuntu 24.04 (or any distro with GTK 4.14 and libadwaita 1.5) or newer
 </p>
 
 <p align="center">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ios-search.gif" width="300" alt="Typing acm narrows the list to Acme Cloud; a tap copies its code">
-</p>
-
-## Keyboard
-
-On the Mac there is no search box to click: switch to the app and type. The list narrows to the accounts whose
-issuer or name contain every word you typed; once one is left, **Return** copies its code and clears the search, so
-the next thing you type starts over. **Esc** clears it by hand. Then switch back and paste.
-On Linux every shortcut is the same with <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd> (Settings: <kbd>Ctrl</kbd><kbd>,</kbd>);
-the viewfinder and the camera are not there yet.
-
-| Action | Keys | | Action | Keys |
-|---|---|---|---|---|
-| Search | just type | | Scan with viewfinder | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>F</kbd> |
-| Copy the only match | <kbd>Return</kbd> | | Scan the whole screen | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> |
-| Clear the search | <kbd>Esc</kbd> | | Select a screen region | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> |
-| Hide / show codes | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | | Scan with camera | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> |
-| Lock now | <kbd>⌘</kbd><kbd>L</kbd> | | Import QR image | <kbd>⌘</kbd><kbd>O</kbd> |
-| Settings | <kbd>⌘</kbd><kbd>,</kbd> | | Paste QR image | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd> |
-| Export all to Google Authenticator | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | | Enter setup key | <kbd>⌘</kbd><kbd>N</kbd> |
-
-## A look around
-
-<p align="center">
+  <img src="https://radut.github.io/rauthenticator/screenshots/ios-search.gif" width="200" alt="Typing acm narrows the list to Acme Cloud; a tap copies its code">
   <img src="https://radut.github.io/rauthenticator/screenshots/ios-list.png" width="200" alt="The list of accounts with their codes and countdown rings">
   <img src="https://radut.github.io/rauthenticator/screenshots/ios-export.png" width="200" alt="One account as a QR code and setup key">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ios-exportAll.png" width="200" alt="All accounts as Google Authenticator transfer codes">
+  <img src="https://radut.github.io/rauthenticator/screenshots/linux-list.png" width="320" alt="The Linux app: the list of accounts">
 </p>
-<p align="center">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ios-manual.png" width="200" alt="Enter a setup key">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ios-edit.png" width="200" alt="Edit an account">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ios-settings.png" width="200" alt="Settings: Face ID lock and hide codes">
-</p>
-<p align="center">
-  <img src="https://radut.github.io/rauthenticator/screenshots/ipad-list.png" width="640" alt="The same list on iPad">
-</p>
-
-The list, one account as a QR code, everything as Google Authenticator transfer codes, a typed setup key, editing,
-and the settings; then the iPad. All pictures come from throwaway simulators with made-up accounts, and the codes,
-QR codes and setup keys are blurred anyway:
-`make screenshots` on the Mac, then `make screenshots-finish` (see [Screenshots](#screenshots)).
 
 ## Features
+
+The same codes, QR formats and app lock everywhere, from one Swift codebase (`AuthenticatorCore` holds the logic all
+three share). Each device keeps its own list; moving accounts between them is one scan (**Export All** on one, the
+scanner on the other).
+
+| | **rAuthenticator for Mac** | **rAuthenticator for iPhone & iPad** | **rAuthenticator for Linux** |
+|---|---|---|---|
+| Copy a code | type a few letters, <kbd>Return</kbd> | tap the account | type a few letters, <kbd>Return</kbd> |
+| Get accounts in | viewfinder, whole screen, screen region, camera, image, paste, drop, setup key | camera, photo, setup key | whole screen, screen region, image, paste, drop, setup key |
+| Google Authenticator transfers | yes, multi-code included | yes, multi-code included | yes, multi-code included |
+| Lock | Touch ID or password: launch, sleep, idle, <kbd>⌘</kbd><kbd>L</kbd> | Face ID / Touch ID / passcode; the app switcher shows no codes | login password or fingerprint (polkit), or an app passphrase (AppImage): launch, session lock, sleep, idle (GNOME), <kbd>Ctrl</kbd><kbd>L</kbd> |
+| Export | one account as QR, everything as transfer codes | one account as QR, everything as transfer codes | one account as QR, everything as transfer codes |
+| Get it | [DMG download](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg), macOS 14+ | [App Store](https://apps.apple.com/app/rauthenticator/id6821630086), iOS / iPadOS 17+ | [.deb](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb) (Ubuntu 24.04 or newer) or [AppImage](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage), x86_64 |
+
+### More on the Mac
 
 - Imports Google Authenticator "Transfer accounts" QR codes (all accounts or a selection) and plain
   `otpauth://` QR codes from any service.
@@ -84,9 +65,7 @@ QR codes and setup keys are blurred anyway:
 - Export back out (behind Touch ID or your login password): one account as an `otpauth://` QR code,
   or everything as Google Authenticator transfer QR codes.
 
-Requires macOS 14 or newer. No third-party dependencies.
-
-## Getting accounts from your phone
+### Getting accounts from your phone
 
 1. In Google Authenticator on the phone: menu (☰) → **Transfer accounts** → **Export accounts**,
    pick all accounts or just the ones you want, and the phone shows one or more QR codes.
@@ -107,7 +86,7 @@ Requires macOS 14 or newer. No third-party dependencies.
 Your phone keeps its accounts; export only *shows* them. For a single new service, just scan the
 service's own QR code, or click **+ → Enter Setup Key…** and type the key.
 
-## Permissions
+### Permissions on the Mac
 
 macOS asks the first time a feature needs it:
 
@@ -119,7 +98,60 @@ macOS asks the first time a feature needs it:
 If a scan says permission is missing, grant it and try again (macOS sometimes needs the app to be
 reopened after the first grant).
 
-## Security notes
+## Install
+
+| Platform | How | Requires |
+|---|---|---|
+| **Mac** | [Download the DMG](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1.dmg), open it, drag **rAuthenticator** onto **Applications**. Signed with Developer ID and notarized by Apple, so it opens like any other downloaded app. | macOS 14 or newer, Apple silicon or Intel |
+| **iPhone & iPad** | [Download on the App Store](https://apps.apple.com/app/rauthenticator/id6821630086), free. | iOS / iPadOS 17 or newer |
+| **Linux** | [.deb](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rauthenticator_1.0.1_amd64.deb): `sudo apt install ./rauthenticator_1.0.1_amd64.deb` (pulls in GTK 4, libadwaita, libsecret, zbar, qrencode; the app lock uses polkit). [AppImage](https://github.com/radut/rauthenticator/releases/download/v1.0.1/rAuthenticator-1.0.1-x86_64.AppImage): `chmod +x`, then run it (everything bundled; the app lock uses a passphrase). | Ubuntu 24.04 or newer (glibc 2.39+), x86_64 |
+
+### From your phone to your Mac in two minutes
+
+Your phone keeps its accounts: Google Authenticator's export only shows them.
+
+1. In Google Authenticator on the phone: **☰ → Transfer accounts → Export accounts**, and pick all accounts or a few.
+2. In rAuthenticator: **+ → Scan with Camera…** and hold the phone up (on the iPhone: **+ → Scan QR Code**), or on
+   the Mac mirror the phone and use the viewfinder.
+3. Keep scanning until the banner says all codes are in. From then on, switch to the app and just start typing.
+
+## Keyboard
+
+On the Mac there is no search box to click: switch to the app and type. The list narrows to the accounts whose
+issuer or name contain every word you typed; once one is left, **Return** copies its code and clears the search, so
+the next thing you type starts over. **Esc** clears it by hand. Then switch back and paste.
+On Linux every shortcut is the same with <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd> (Settings: <kbd>Ctrl</kbd><kbd>,</kbd>);
+the viewfinder and the camera are not there yet.
+
+| Action | Keys | | Action | Keys |
+|---|---|---|---|---|
+| Search | just type | | Scan with viewfinder | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>F</kbd> |
+| Copy the only match | <kbd>Return</kbd> | | Scan the whole screen | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> |
+| Clear the search | <kbd>Esc</kbd> | | Select a screen region | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> |
+| Hide / show codes | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | | Scan with camera | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd> |
+| Lock now | <kbd>⌘</kbd><kbd>L</kbd> | | Import QR image | <kbd>⌘</kbd><kbd>O</kbd> |
+| Settings | <kbd>⌘</kbd><kbd>,</kbd> | | Paste QR image | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd> |
+| Export all to Google Authenticator | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd> | | Enter setup key | <kbd>⌘</kbd><kbd>N</kbd> |
+
+## Privacy
+
+Boring, on purpose: no server, no account, no sync service, no third-party code.
+
+- **In your Keychain.** Secrets live in the login Keychain, never in plain files. The previous list is kept too, so
+  one bad edit can be undone.
+- **A careful clipboard.** Copied codes stay on this device (no Universal Clipboard), are flagged so clipboard
+  managers skip them, and vanish after 60 seconds.
+- **Export asks first.** A setup key is as sensitive as a password, so showing one or exporting everything needs Touch
+  ID, Face ID or the device password.
+- **Hide and lock.** Blur the codes for screen sharing; lock with Touch ID / Face ID on launch, sleep, idle or
+  <kbd>⌘</kbd><kbd>L</kbd>.
+- **Never online.** The apps make no network connections at all: no analytics, no update checks, no cloud backup.
+- **Native and small.** SwiftUI, about 2.5 MB to download, tested against the RFC 4226/6238 vectors and Google's
+  transfer format.
+
+The details are in [Security notes](#security-notes).
+
+### Security notes
 
 - Secrets live in a Keychain item (service `com.radut.authenticator-companion`, account `accounts`) as
   JSON, with the previous version in `accounts.previous`; delete both with Keychain Access to wipe the app.
@@ -136,6 +168,33 @@ reopened after the first grant).
 - Google's transfer format can't carry 7-digit codes or periods other than 30 s; such accounts are
   left out of "Export All" (the sheet says which) and can be shown individually instead.
 
-## Downloads
+The apps collect no data: [privacy policy](https://radut.github.io/rauthenticator/privacy).
 
-[All releases](https://github.com/radut/rauthenticator/releases) · [Website](https://radut.github.io/rauthenticator/). This repository holds only the releases and the website.
+## FAQ
+
+**Does my phone lose its accounts?** No. Google Authenticator's export only shows QR codes; the accounts stay on the
+phone. You end up with the same codes on both.
+
+**Is the Mac download safe to open?** Yes: the DMG and the app are signed with a Developer ID and notarized by Apple,
+so macOS opens them without warnings. Download it only from the GitHub release.
+
+**Why does it ask for Screen Recording or Camera?** Only the scanners need them: the viewfinder, screen and region scans
+read your screen, the camera scan reads the camera. Nothing else uses them, and nothing leaves the Mac.
+
+**Can I move accounts between the Mac and the iPhone?** Yes, the same way as from Google Authenticator: **Export All**
+on one shows transfer QR codes, the scanner on the other reads them.
+
+**Which codes work?** Time-based (TOTP) and counter-based (HOTP), SHA-1, SHA-256 and SHA-512, 6 to 8 digits, any
+period. Google's transfer format can't carry 7-digit codes or periods other than 30 s; those export one by one instead.
+
+**How do I wipe it?** Delete the app's two items in Keychain Access (search for "authenticator"), then the app.
+
+## Source and license
+
+rAuthenticator is free, but not open source: the downloads come with its [terms of use](https://radut.github.io/rauthenticator/terms). Every version is on the [releases page](https://github.com/radut/rauthenticator/releases), each file with its `SHA256SUMS` line. The Linux AppImage bundles unmodified open-source libraries; `SOURCES.txt` on each release lists them and where their source code is.
+
+---
+
+Not affiliated with Google. Google Authenticator is a trademark of Google LLC. QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+
+[Privacy](https://radut.github.io/rauthenticator/privacy) · [Terms](https://radut.github.io/rauthenticator/terms) · [Support](https://radut.github.io/rauthenticator/support)
